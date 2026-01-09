@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Techno - IT-Lösungen für Ihr Unternehmen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1abc9c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #16a085;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 100px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .page-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .page-description {
+            font-size: 18px;
+            color: var(--gray);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Order Page - Step 1 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+        
+        .service-card i {
+            font-size: 50px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+        
+        /* Order Page - Step 2 (Form) */
+        .order-form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 250px;
+        }
+        
+        /* Services Page */
+        .service-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-detail {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .service-detail h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-detail h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .service-detail p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            list-style: none;
+        }
+        
+        .features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        /* About Page */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 17px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image i {
+            font-size: 150px;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            margin: 20px;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: var(--gray);
+            margin-top: 10px;
+        }
+        
+        /* Contacts Page */
+        .contacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-item a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 20px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .map-placeholder i {
+            font-size: 60px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .map-placeholder p {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Back Button */
+        .back-btn {
+            background-color: transparent;
+            color: var(--gray);
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .back-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .back-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+        }
+        
+        .success-message i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 0 auto;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .order-form-container {
+                padding: 25px;
+            }
+            
+            .form-col {
+                flex: 100%;
+            }
+            
+            .about-text, .about-image {
+                padding-right: 0;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" data-page="home">
+                <i class="fas fa-laptop-code"></i>
+                The <span>Techno</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#" data-page="home">Startseite</a></li>
+                    <li><a href="#" data-page="order">Auftrag</a></li>
+                    <li><a href="#" data-page="services">Dienstleistungen</a></li>
+                    <li><a href="#" data-page="about">Über uns</a></li>
+                    <li><a href="#" data-page="contacts">Kontakte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home-section">
+        <div class="container">
+            <h1>IT-Lösungen für Ihr Unternehmen</h1>
+            <p>Wir sind ein junges, dynamisches IT-Unternehmen, das sich auf die Entwicklung von Websites, Webanwendungen und die Digitalisierung von Kleinunternehmen spezialisiert hat.</p>
+            <a href="#" class="btn" data-page="order">Projekt starten</a>
+        </div>
+    </section>
+
+    <!-- Order Page - Step 1 (Service Selection) -->
+    <section class="page" id="order-page">
+        <div class="container">
+            <h2 class="page-title">Auftragserteilung</h2>
+            <p class="page-description">Wählen Sie die gewünschte Dienstleistung aus, um fortzufahren</p>
+            
+            <div class="services-grid" id="serviceSelection">
+                <div class="service-card" data-service="website">
+                    <i class="fas fa-globe"></i>
+                    <h3>Website-Entwicklung</h3>
+                    <p>Professionelle Webseiten für Unternehmen jeder Größe, responsiv und suchmaschinenoptimiert.</p>
+                </div>
+                
+                <div class="service-card" data-service="webapp">
+                    <i class="fas fa-code"></i>
+                    <h3>Webanwendungen</h3>
+                    <p>Maßgeschneiderte Webanwendungen zur Automatisierung Ihrer Geschäftsprozesse.</p>
+                </div>
+                
+                <div class="service-card" data-service="logo">
+                    <i class="fas fa-palette"></i>
+                    <h3>Logo-Design</h3>
+                    <p>Einzigartige und markenbildende Logos, die Ihr Unternehmen von der Konkurrenz abheben.</p>
+                </div>
+                
+                <div class="service-card" data-service="automation">
+                    <i class="fas fa-robot"></i>
+                    <h3>Business-Automatisierung</h3>
+                    <p>Automatisierung von Geschäftsprozessen durch intelligente Bots und Softwarelösungen.</p>
+                </div>
+                
+                <div class="service-card" data-service="naming">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Unternehmensnamen</h3>
+                    <p>Kreative und marktfähige Namensvorschläge für Ihr Start-up oder Unternehmen.</p>
+                </div>
+                
+                <div class="service-card" data-service="other">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Andere Dienstleistung</h3>
+                    <p>Benötigen Sie eine andere IT-Lösung? Kontaktieren Sie uns für eine individuelle Beratung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Page - Step 2 (Form) -->
+    <section class="page" id="order-form-page">
+        <div class="container">
+            <button class="back-btn" id="backToServices">
+                <i class="fas fa-arrow-left"></i> Zurück zur Auswahl
+            </button>
+            
+            <h2 class="page-title" id="formTitle">Auftragsformular</h2>
+            <p class="page-description" id="formDescription">Bitte füllen Sie alle erforderlichen Felder aus</p>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> 
+                <div>
+                    <strong>Vielen Dank für Ihre Anfrage!</strong><br>
+                    Wir werden uns innerhalb von 24 Stunden bei Ihnen melden.
+                </div>
+            </div>
+            
+            <div id="loadingSpinner" class="spinner"></div>
+            
+            <div class="order-form-container" id="formContainer">
+                <form id="orderForm">
+                    <input type="hidden" id="selectedService" name="service" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="name">Vollständiger Name *</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="company">Unternehmen</label>
+                                <input type="text" id="company" name="company" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="email">E-Mail-Adresse *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="phone">Telefonnummer *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Adresse</label>
+                        <input type="text" id="address" name="address" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Projektbeschreibung *</label>
+                        <textarea id="description" name="description" class="form-control" placeholder="Beschreiben Sie Ihr Projekt, Ihre Wünsche und Anforderungen..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="budget">Geschätztes Budget</label>
+                                <select id="budget" name="budget" class="form-control">
+                                    <option value="">Bitte auswählen</option>
+                                    <option value="under-1000">Unter 1.000 €</option>
+                                    <option value="1000-3000">1.000 € - 3.000 €</option>
+                                    <option value="3000-5000">3.000 € - 5.000 €</option>
+                                    <option value="5000-10000">5.000 € - 10.000 €</option>
+                                    <option value="over-10000">Über 10.000 €</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="timeline">Gewünschter Zeitrahmen</label>
+                                <select id="timeline" name="timeline" class="form-control">
+                                    <option value="">Bitte auswählen</option>
+                                    <option value="asap">So schnell wie möglich</option>
+                                    <option value="1-month">Innerhalb eines Monats</option>
+                                    <option value="3-months">Innerhalb von 3 Monaten</option>
+                                    <option value="flexible">Flexibel</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="privacy" name="privacy" class="form-check-input" required>
+                            <label for="privacy" class="form-check-label">
+                                Ich stimme der Verarbeitung meiner Daten gemäß der 
+                                <a href="#" onclick="showPrivacyModal()">Datenschutzerklärung</a> zu *
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Auftrag senden
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section class="page" id="services-page">
+        <div class="container">
+            <h2 class="page-title">Unsere Dienstleistungen</h2>
+            <p class="page-description">Wir bieten umfassende IT-Lösungen für Ihr Unternehmen</p>
+            
+            <div class="service-details">
+                <div class="service-detail">
+                    <h3><i class="fas fa-globe"></i> Website-Entwicklung</h3>
+                    <p>Wir erstellen moderne, responsive Websites, die auf allen Geräten perfekt funktionieren und Ihre Marke optimal präsentieren.</p>
+                    <ul class="features">
+                        <li>Responsive Design für alle Geräte</li>
+                        <li>Suchmaschinenoptimierung (SEO)</li>
+                        <li>Integration von Content-Management-Systemen</li>
+                        <li>Kontaktformulare und Lead-Generierung</li>
+                        <li>Regelmäßige Wartung und Updates</li>
+                    </ul>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-code"></i> Webanwendungen</h3>
+                    <p>Entwicklung maßgeschneiderter Webanwendungen zur Automatisierung Ihrer Geschäftsprozesse und Steigerung der Effizienz.</p>
+                    <ul class="features">
+                        <li>Individuelle Lösungen für Ihr Unternehmen</li>
+                        <li>Datenbankintegration und -verwaltung</li>
+                        <li>Benutzerfreundliche Oberflächen</li>
+                        <li>Sicherheitsaudits und Datenschutz</li>
+                        <li>Skalierbare Architektur für Wachstum</li>
+                    </ul>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-robot"></i> Business-Automatisierung</h3>
+                    <p>Automatisierung von Geschäftsprozessen durch intelligente Bots und Softwarelösungen, die Zeit und Ressourcen sparen.</p>
+                    <ul class="features">
+                        <li>Chatbots für Kundenkommunikation</li>
+                        <li>Automatisierte Berichterstattung</li>
+                        <li>Integration bestehender Systeme</li>
+                        <li>Workflow-Automatisierung</li>
+                        <li>24/7 Betriebsbereitschaft</li>
+                    </ul>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-palette"></i> Logo-Design</h3>
+                    <p>Erstellung einzigartiger, markenbildender Logos, die Ihr Unternehmen von der Konkurrenz abheben und im Gedächtnis bleiben.</p>
+                    <ul class="features">
+                        <li>Mehrere Entwurfsvarianten</li>
+                        <li>Markenanalyse und Zielgruppenforschung</li>
+                        <li>Vektorformate für alle Anwendungen</li>
+                        <li>Farbpsychologie und Typografie</li>
+                        <li>Branding-Richtlinien</li>
+                    </ul>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-lightbulb"></i> Unternehmensnamen</h3>
+                    <p>Entwicklung kreativer und marktfähiger Namensvorschläge für Ihr Start-up oder Unternehmen mit Domainverfügbarkeitsprüfung.</p>
+                    <ul class="features">
+                        <li>Brainstorming-Sessions</li>
+                        <li>Markenrecherche und -analyse</li>
+                        <li>Domainverfügbarkeitsprüfung</li>
+                        <li>Rechtliche Überprüfung</li>
+                        <li>Mehrsprachige Namenskonzepte</li>
+                    </ul>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-headset"></i> IT-Beratung</h3>
+                    <p>Umfassende Beratung zu Digitalisierungsstrategien, Softwareauswahl und technologischer Transformation Ihres Unternehmens.</p>
+                    <ul class="features">
+                        <li>Digitalisierungsstrategie entwickeln</li>
+                        <li>Technologie-Beratung</li>
+                        <li>Kosten-Nutzen-Analyse</li>
+                        <li>Implementierungsplanung</li>
+                        <li>Schulungen und Support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section class="page" id="about-page">
+        <div class="container">
+            <h2 class="page-title">Über uns</h2>
+            <p class="page-description">Lernen Sie unser Team und unsere Philosophie kennen</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Die Techno - Ihre IT-Partner</h3>
+                    <p>Wir sind ein junges, dynamisches IT-Unternehmen mit Sitz in Deutschland, das sich auf die Entwicklung von maßgeschneiderten IT-Lösungen für kleine und mittlere Unternehmen spezialisiert hat. Unser Team besteht aus erfahrenen Entwicklern, Designern und IT-Beratern, die leidenschaftlich daran arbeiten, die Digitalisierung für jeden Unternehmen zugänglich zu machen.</p>
+                    <p>Unsere Mission ist es, innovative und bezahlbare Technologielösungen bereitzustellen, die das Wachstum unserer Kunden unterstützen und ihre Betriebsabläufe optimieren. Wir glauben daran, dass auch kleinere Unternehmen Zugang zu hochwertiger Technologie haben sollten, ohne übermäßige Kosten tragen zu müssen.</p>
+                    <p>Bei The Techno setzen wir auf modernste Technologien, agile Entwicklungsmethoden und eine enge Zusammenarbeit mit unseren Kunden, um sicherzustellen, dass jede Lösung perfekt auf die individuellen Bedürfnisse zugeschnitten ist.</p>
+                    <a href="#" class="btn" data-page="contacts">Kontaktieren Sie uns</a>
+                </div>
+                
+                <div class="about-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Abgeschlossene Projekte</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Zufriedene Kunden</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Jahre Erfahrung</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Page -->
+    <section class="page" id="contacts-page">
+        <div class="container">
+            <h2 class="page-title">Kontakte</h2>
+            <p class="page-description">Treten Sie mit uns in Kontakt - wir freuen uns auf Ihre Nachricht</p>
+            
+            <div class="contacts-container">
+                <div class="contact-info">
+                    <h3>Kontaktinformationen</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <a href="tel:+4915256093226">+49 1525 6093226</a>
+                            <p>Mo-Fr 9:00-18:00 Uhr</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <a href="mailto:info@thetechno.de">info@thetechno.de</a>
+                            <p>Antwort innerhalb von 24 Stunden</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=29303+Bergen+Hassel+1a" target="_blank" id="addressLink">29303 Bergen Hassel 1a</a>
+                            <p>Deutschland</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p><strong>Öffnungszeiten:</strong></p>
+                            <p>Montag - Freitag: 9:00 - 18:00 Uhr</p>
+                            <p>Samstag: 10:00 - 14:00 Uhr</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Folgen Sie uns</h3>
+                    <div class="social-links">
+                        <a href="https://wa.me/4915256093226" class="social-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://t.me/+4915256093226" class="social-link" target="_blank">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://instagram.com/the_techno" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/thetechno" class="social-link" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/thetechno" class="social-link" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Adresse: 29303 Bergen Hassel 1a</p>
+                        <p>Klicken Sie auf den Link oben für Routenplanung</p>
+                        <button class="btn" onclick="openGoogleMaps()">In Google Maps öffnen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>The Techno</h3>
+                    <p>IT-Lösungen für Kleinunternehmen. Wir helfen Ihnen, Ihre digitale Präsenz zu stärken und Geschäftsprozesse zu optimieren.</p>
+                    <p>Innovation, Qualität und Kundenzufriedenheit stehen bei uns an erster Stelle.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Schnelllinks</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Startseite</a></li>
+                        <li><a href="#" data-page="order">Auftrag</a></li>
+                        <li><a href="#" data-page="services">Dienstleistungen</a></li>
+                        <li><a href="#" data-page="about">Über uns</a></li>
+                        <li><a href="#" data-page="contacts">Kontakte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dienstleistungen</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="services">Website-Entwicklung</a></li>
+                        <li><a href="#" data-page="services">Webanwendungen</a></li>
+                        <li><a href="#" data-page="services">Business-Automatisierung</a></li>
+                        <li><a href="#" data-page="services">Logo-Design</a></li>
+                        <li><a href="#" data-page="services">Unternehmensnamen</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontakt</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 29303 Bergen Hassel 1a</p>
+                    <p><i class="fas fa-phone-alt"></i> +49 1525 6093226</p>
+                    <p><i class="fas fa-envelope"></i> info@thetechno.de</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 The Techno. Alle Rechte vorbehalten. | 
+                <a href="#" onclick="showPrivacyModal()" style="color: rgba(255, 255, 255, 0.7);">Datenschutzerklärung</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:white; padding:30px; border-radius:10px; max-width:600px; max-height:80vh; overflow-y:auto; margin:20px;">
+            <h2 style="margin-bottom:20px;">Datenschutzerklärung</h2>
+            <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.</p>
+            <p>Durch das Absenden des Formulars erklären Sie sich mit der Verarbeitung Ihrer Daten einverstanden.</p>
+            <p>Sie haben jederzeit das Recht, Auskunft über Ihre gespeicherten Daten zu erhalten sowie Berichtigung, Löschung oder Einschränkung der Verarbeitung zu verlangen.</p>
+            <button onclick="closePrivacyModal()" class="btn" style="margin-top:20px;">Schließen</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8275695784:AAEgaQIA7tsQDBLgb6yYYqGsAc4MgFPWKpI';
+        const TELEGRAM_CHAT_ID = '8438548019';
+        
+        // Service names mapping
+        const serviceNames = {
+            'website': 'Website-Entwicklung',
+            'webapp': 'Webanwendungen',
+            'logo': 'Logo-Design',
+            'automation': 'Business-Automatisierung',
+            'naming': 'Unternehmensnamen',
+            'other': 'Andere Dienstleistung'
+        };
+        
+        // Page Management
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainMenu = document.getElementById('mainMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainMenu.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.className = mainMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+            });
+            
+            // Navigation
+            const navLinks = document.querySelectorAll('a[data-page]');
+            const pages = document.querySelectorAll('.page');
+            const homeSection = document.getElementById('home-section');
+            const orderPage = document.getElementById('order-page');
+            const orderFormPage = document.getElementById('order-form-page');
+            
+            // Show home page by default
+            homeSection.style.display = 'block';
+            
+            // Close mobile menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Close mobile menu if open
+                    mainMenu.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                    
+                    if (pageId === 'home') {
+                        // Show hero section, hide all pages
+                        homeSection.style.display = 'block';
+                        pages.forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        window.scrollTo(0, 0);
+                    } else {
+                        // Hide hero section, show selected page
+                        homeSection.style.display = 'none';
+                        pages.forEach(page => {
+                            page.classList.remove('active');
+                            if (page.id === `${pageId}-page`) {
+                                page.classList.add('active');
+                            }
+                        });
+                        window.scrollTo(0, 0);
+                    }
+                });
+            });
+            
+            // Service selection on order page
+            const serviceCards = document.querySelectorAll('.service-card');
+            const selectedServiceInput = document.getElementById('selectedService');
+            const formTitle = document.getElementById('formTitle');
+            const formDescription = document.getElementById('formDescription');
+            const backToServicesBtn = document.getElementById('backToServices');
+            
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const serviceType = this.getAttribute('data-service');
+                    const serviceName = serviceNames[serviceType];
+                    
+                    // Set the selected service
+                    selectedServiceInput.value = serviceType;
+                    
+                    // Update form title and description
+                    formTitle.textContent = `Auftrag für: ${serviceName}`;
+                    formDescription.textContent = `Bitte füllen Sie das Formular für Ihre Anfrage zu ${serviceName} aus`;
+                    
+                    // Switch to form page
+                    orderPage.classList.remove('active');
+                    orderFormPage.classList.add('active');
+                    homeSection.style.display = 'none';
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Back to services button
+            backToServicesBtn.addEventListener('click', function() {
+                orderFormPage.classList.remove('active');
+                orderPage.classList.add('active');
+                homeSection.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('orderForm').reset();
+                document.getElementById('successMessage').style.display = 'none';
+                window.scrollTo(0, 0);
+            });
+            
+            // Form submission
+            const orderForm = document.getElementById('orderForm');
+            const successMessage = document.getElementById('successMessage');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const formContainer = document.getElementById('formContainer');
+            
+            orderForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validate privacy checkbox
+                if (!document.getElementById('privacy').checked) {
+                    alert('Bitte stimmen Sie der Datenschutzerklärung zu.');
+                    return;
+                }
+                
+                // Get form data
+                const formData = {
+                    service: selectedServiceInput.value,
+                    serviceName: serviceNames[selectedServiceInput.value] || selectedServiceInput.value,
+                    name: document.getElementById('name').value,
+                    company: document.getElementById('company').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    description: document.getElementById('description').value,
+                    budget: document.getElementById('budget').options[document.getElementById('budget').selectedIndex].text || 'Nicht angegeben',
+                    timeline: document.getElementById('timeline').options[document.getElementById('timeline').selectedIndex].text || 'Nicht angegeben',
+                    timestamp: new Date().toLocaleString('de-DE')
+                };
+                
+                // Show loading spinner, hide form
+                loadingSpinner.style.display = 'block';
+                formContainer.style.opacity = '0.5';
+                
+                // Prepare message for Telegram
+                const message = `
+🆕 NEUE ANFRAGE VON THE TECHNO WEBSITE
+
+📋 **Dienstleistung:** ${formData.serviceName}
+👤 **Name:** ${formData.name}
+🏢 **Unternehmen:** ${formData.company || 'Nicht angegeben'}
+📧 **E-Mail:** ${formData.email}
+📞 **Telefon:** ${formData.phone}
+📍 **Adresse:** ${formData.address || 'Nicht angegeben'}
+
+📝 **Projektbeschreibung:**
+${formData.description}
+
+💰 **Budget:** ${formData.budget}
+⏱ **Zeitrahmen:** ${formData.timeline}
+
+🕐 **Gesendet:** ${formData.timestamp}
+                `;
+                
+                // Send to Telegram
+                const success = await sendToTelegram(message);
+                
+                // Hide loading spinner, show form
+                loadingSpinner.style.display = 'none';
+                formContainer.style.opacity = '1';
+                
+                if (success) {
+                    // Show success message
+                    successMessage.style.display = 'flex';
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Reset form after 5 seconds
+                    setTimeout(() => {
+                        orderForm.reset();
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    alert('Fehler beim Senden der Anfrage. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns direkt per Telefon.');
+                }
+            });
+            
+            // Initialize address link for Google Maps
+            const addressLink = document.getElementById('addressLink');
+            if (addressLink) {
+                addressLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('29303 Bergen Hassel 1a')}`;
+            }
+        });
+        
+        // Function to send message to Telegram
+        async function sendToTelegram(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            const params = {
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            };
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(params)
+                });
+                
+                const data = await response.json();
+                console.log('Telegram response:', data);
+                
+                if (data.ok) {
+                    return true;
+                } else {
+                    console.error('Telegram API error:', data);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+        
+        // Function to open Google Maps
+        function openGoogleMaps() {
+            const address = encodeURIComponent('29303 Bergen Hassel 1a, Deutschland');
+            window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+        }
+        
+        // Function to show privacy modal
+        function showPrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'flex';
+        }
+        
+        // Function to close privacy modal
+        function closePrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('privacyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePrivacyModal();
+            }
+        });
+        
+        // Test Telegram function (for debugging)
+        function testTelegram() {
+            const testMessage = `
+🔧 TEST NACHRICHT VON THE TECHNO WEBSITE
+
+Dies ist eine Testnachricht, um zu überprüfen, ob die Telegram-Integration funktioniert.
+
+🕐 Zeitstempel: ${new Date().toLocaleString('de-DE')}
+            `;
+            
+            sendToTelegram(testMessage).then(success => {
+                if (success) {
+                    alert('Testnachricht erfolgreich an Telegram gesendet!');
+                } else {
+                    alert('Fehler beim Senden der Testnachricht. Überprüfen Sie die Konsole für Details.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
